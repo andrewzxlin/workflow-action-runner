@@ -1,0 +1,34 @@
+{
+  "id": "refund_reply_workflow",
+  "input": "2026-04-12 Order #A-1933. Receipt shows duplicate invoice #INV-889 and #INV-890. I want a refund.",
+  "steps": [
+    {
+      "id": "classify",
+      "action": "classify_intent"
+    },
+    {
+      "id": "evidence",
+      "action": "extract_evidence",
+      "dependsOn": ["classify"]
+    },
+    {
+      "id": "guardrail",
+      "action": "guardrail_check",
+      "dependsOn": ["evidence"],
+      "retries": 1
+    },
+    {
+      "id": "draft",
+      "action": "draft_reply",
+      "dependsOn": ["guardrail"]
+    },
+    {
+      "id": "human_approval",
+      "action": "notify",
+      "dependsOn": ["draft"],
+      "approvalRequired": true,
+      "to": "reviewer",
+      "channel": "console"
+    }
+  ]
+}

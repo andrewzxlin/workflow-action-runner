@@ -1,0 +1,17 @@
+{
+  "name": "workflow-action-runner",
+  "version": "0.1.0",
+  "description": "Deterministic agentic workflow runner with dependencies, retries, approval gates, and reports.",
+  "type": "module",
+  "bin": {
+    "workflow-action-runner": "./src/cli.js"
+  },
+  "scripts": {
+    "demo": "node src/cli.js --file examples/refund-workflow.json --approved human_approval",
+    "test": "node test/run-tests.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

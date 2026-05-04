@@ -1,0 +1,24 @@
+[
+  {
+    "name": "approved refund workflow succeeds",
+    "file": "examples/refund-workflow.json",
+    "approved": ["human_approval"],
+    "expected_status": "succeeded",
+    "expected_succeeded": 5
+  },
+  {
+    "name": "approval gate waits without approval",
+    "file": "examples/refund-workflow.json",
+    "approved": [],
+    "expected_status": "waiting_approval",
+    "expected_waiting": 1
+  },
+  {
+    "name": "unsafe workflow fails and skips draft",
+    "file": "examples/unsafe-workflow.json",
+    "approved": [],
+    "expected_status": "failed",
+    "expected_failed": 1,
+    "expected_skipped": 1
+  }
+]
